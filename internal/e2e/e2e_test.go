@@ -353,7 +353,7 @@ func TestServerRestart(t *testing.T) {
 		t.Skip("set IGGY_E2E=restart")
 	}
 	docker := func(args ...string) {
-		output, err := exec.Command("docker", args...).CombinedOutput()
+		output, err := exec.Command("docker", args...).CombinedOutput() //nolint:gosec // The arguments are constants of this test.
 		require.NoError(t, err, string(output))
 	}
 	const batches = 300

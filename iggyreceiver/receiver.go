@@ -69,8 +69,8 @@ func (r *topicReader[T]) Start(_ context.Context, host component.Host) error {
 		return err
 	}
 	r.unmarshal = unmarshal
-	r.run, r.stop = context.WithCancel(context.Background())
-	r.consume, r.cancelConsume = context.WithCancel(context.Background())
+	r.run, r.stop = context.WithCancel(context.Background())              //nolint:gosec // Shutdown calls stop.
+	r.consume, r.cancelConsume = context.WithCancel(context.Background()) //nolint:gosec // Shutdown calls cancelConsume.
 	r.done = make(chan struct{})
 	go func() {
 		defer close(r.done)
