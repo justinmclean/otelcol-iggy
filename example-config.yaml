@@ -1,0 +1,41 @@
+# OTLP in, through Iggy, and out to the log of the Collector.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: localhost:4318
+  iggy:
+    endpoint: localhost:18190
+    auth:
+      username: ${env:IGGY_USERNAME}
+      password: ${env:IGGY_PASSWORD}
+
+exporters:
+  iggy:
+    endpoint: localhost:18190
+    auth:
+      username: ${env:IGGY_USERNAME}
+      password: ${env:IGGY_PASSWORD}
+  debug:
+    verbosity: detailed
+
+service:
+  pipelines:
+    logs/in:
+      receivers: [otlp]
+      exporters: [iggy]
+    logs/out:
+      receivers: [iggy]
+      exporters: [debug]
+    traces/in:
+      receivers: [otlp]
+      exporters: [iggy]
+    traces/out:
+      receivers: [iggy]
+      exporters: [debug]
+    metrics/in:
+      receivers: [otlp]
+      exporters: [iggy]
+    metrics/out:
+      receivers: [iggy]
+      exporters: [debug]

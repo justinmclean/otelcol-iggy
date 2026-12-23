@@ -1,0 +1,16 @@
+# Builds a Collector with the Iggy exporter and receiver from this folder:
+#   go run go.opentelemetry.io/collector/cmd/builder@v0.167.0 --config builder-config.yaml
+dist:
+  name: otelcol-iggy
+  output_path: ./_build
+
+exporters:
+  - gomod: github.com/justinmclean/otelcol-iggy v0.0.0
+    import: github.com/justinmclean/otelcol-iggy/iggyexporter
+    path: .
+  - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.167.0
+receivers:
+  - gomod: github.com/justinmclean/otelcol-iggy v0.0.0
+    import: github.com/justinmclean/otelcol-iggy/iggyreceiver
+    path: .
+  - gomod: go.opentelemetry.io/collector/receiver/otlpreceiver v1.73.0
